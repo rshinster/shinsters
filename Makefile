@@ -1,6 +1,6 @@
 PORT ?= 8080
 
-.PHONY: serve api-install api-test api-check api-index api-search api-lint api-format api-mcp api-inspect verify
+.PHONY: serve api-install api-test api-check api-index api-search api-lint api-format api-mcp api-inspect api-chat verify
 
 serve:
 	python3 -m http.server $(PORT) -d web
@@ -31,6 +31,9 @@ api-mcp:
 
 api-inspect:
 	cd api && npm run inspect
+
+api-chat:
+	cd api && npm run -s chat
 
 # Run before each commit; read-only except the git-ignored index.
 verify: api-lint api-check api-test api-index
