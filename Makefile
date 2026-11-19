@@ -1,7 +1,15 @@
 PORT ?= 8080
 
-.PHONY: serve
+.PHONY: serve api-install api-test api-check
 
 serve:
 	python3 -m http.server $(PORT) -d web
 
+api-install:
+	cd api && npm ci
+
+api-test:
+	cd api && npm test
+
+api-check:
+	cd api && npm run check
