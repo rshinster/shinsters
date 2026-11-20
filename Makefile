@@ -1,6 +1,6 @@
 PORT ?= 8080
 
-.PHONY: serve api-install api-test api-check api-index api-search api-lint api-format api-mcp api-inspect api-chat api-eval api-serve verify
+.PHONY: serve api-install api-test api-check api-index api-search api-lint api-format api-mcp api-inspect api-chat api-eval api-serve api-up api-down api-logs verify
 
 serve:
 	python3 -m http.server $(PORT) -d web
@@ -41,6 +41,18 @@ api-eval:
 
 api-serve:
 	cd api && npm run -s serve
+
+# The API in Docker on this machine, using the local Ollama (infra/compose.local.yaml).
+COMPOSE_LOCAL := docker compose -f infra/compose.yaml -f infra/compose.local.yaml
+
+api-up:
+	$(COMPOSE_LOCAL) up -d --build
+
+api-down:
+	$(COMPOSE_LOCAL) down
+
+api-logs:
+	$(COMPOSE_LOCAL) logs -f api
 
 # Run before each commit; read-only except the git-ignored index.
 verify: api-lint api-check api-test api-index
