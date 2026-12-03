@@ -28,7 +28,7 @@ RewriteRule (^|/)(wp-|wordpress|xmlrpc\.php|phpmyadmin|pma|admin|cgi-bin|vendor/
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
   <FilesMatch "\.html$">
-    Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
   </FilesMatch>
 </IfModule>
 
@@ -40,5 +40,7 @@ RewriteRule (^|/)(wp-|wordpress|xmlrpc\.php|phpmyadmin|pma|admin|cgi-bin|vendor/
   ExpiresByType application/javascript "access plus 1 day"
   ExpiresByType image/png "access plus 1 week"
   ExpiresByType image/svg+xml "access plus 1 week"
+  ExpiresByType image/webp "access plus 1 week"
+  ExpiresByType video/mp4 "access plus 1 week"
   ExpiresByType application/pdf "access plus 1 day"
 </IfModule>

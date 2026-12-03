@@ -1,9 +1,13 @@
 PORT ?= 8080
 
-.PHONY: serve api-install api-test api-check api-index api-search api-lint api-format api-mcp api-inspect api-chat api-eval api-serve api-up api-down api-logs verify
+.PHONY: serve media api-install api-test api-check api-index api-search api-lint api-format api-mcp api-inspect api-chat api-eval api-serve api-up api-down api-logs verify
 
 serve:
 	python3 scripts/serve.py $(PORT)
+
+# Web copies of the project photos and videos in content/ (needs ImageMagick and ffmpeg).
+media:
+	scripts/build-media.sh
 
 api-install:
 	cd api && npm ci
